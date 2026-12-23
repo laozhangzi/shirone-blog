@@ -121,6 +121,8 @@ Cloudflare Dashboard → **Workers & Pages → Create application → Pages → 
 
 仓库里的 `.node-version` 与 `wrangler.toml` 也声明了 Node 版本、项目名和输出目录。之后每次推送到 `main` 都会自动触发部署；Pull Request 会得到预览地址。也可以用 Wrangler 手动发布同一份构建产物：
 
+> **当前部署状态**：`laozhangzi-blog` 已连接 GitHub 仓库 `laozhangzi/shirone-blog` 的 `main` 分支，并已由 GitHub 提交自动构建、部署成功。
+
 ```bash
 pnpm build
 npx wrangler pages deploy dist --project-name laozhangzi-blog
