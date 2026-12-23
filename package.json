@@ -1,0 +1,25 @@
+{
+  "name": "shirone-blog",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "sync:strapi": "node scripts/sync-strapi.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/svelte": "^9.1.6",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5",
+    "shirones": "^0.1.7",
+    "svelte": "^5.57.3",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

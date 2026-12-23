@@ -1,0 +1,7 @@
+{
+  "description": "由 scripts/sync-strapi.mjs 自动维护，请勿手工编辑。",
+  "syncedAt": "2026-12-23T14:36:43.889Z",
+  "files": [
+    "hello-from-strapi.md"
+  ]
+}
