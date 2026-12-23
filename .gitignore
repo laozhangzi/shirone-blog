@@ -90,3 +90,4 @@ strapi/.cache/
 strapi/.strapi/
 strapi/.strapi-updater.json
 strapi/build/
+strapi/types/generated/

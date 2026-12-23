@@ -42,11 +42,13 @@ pnpm preview    # 预览 dist/
 cd strapi
 npm install
 npm run build
-npm run develop    # 首次开发启动；或 npm run start 启动已构建版本
+npm run develop    # 开发模式：可编辑内容类型，改代码自动重载
+npm run start      # 生产模式：仅管理内容，不能编辑内容类型
 ```
 
 - 后台地址：<http://127.0.0.1:1337/admin>
-- 本地管理员邮箱与随机密码：保存在本机 `strapi/.admin-credentials.txt`（已忽略，不会进入 Git）。首次登录后建议在后台修改密码。
+- 管理员账号：首次初始化时的临时凭据已作废并清除；管理员已在后台改为自己的账号与密码，请使用修改后的凭据登录。
+- `strapi/tsconfig.json` 用于隔离上级 Astro 项目的 TypeScript 配置；缺少它时 `npm run develop` 会误读父级 tsconfig 而编译失败。`strapi/types/generated/` 为自动生成文件，已忽略。
 - `strapi/.env` 中的密钥由 Strapi 首次创建时生成，同样不会进入 Git。新克隆仓库需要复制 `strapi/.env.example` 为 `strapi/.env` 并填写随机密钥。
 - 首次启动空数据库时，`strapi/src/index.js` 会自动创建一篇已发布的示例文章「来自 Strapi 的第一篇文章」。设置 `STRAPI_SEED_SAMPLE=false` 可关闭。
 
