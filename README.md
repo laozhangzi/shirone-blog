@@ -36,14 +36,24 @@ pnpm preview    # 预览 dist/
 
 ## Strapi：本地启动
 
-`strapi/` 使用 npm（其依赖与锁文件独立于博客的 pnpm 项目）：
+`strapi/` 的依赖由 **npm** 管理（`strapi/package-lock.json`）；**不要**在 `strapi/` 里执行 `pnpm install`。安装依赖后，常见脚本在 `strapi/` 目录运行（`npm run …` 与 `pnpm …` 都可用）：
 
-```bash
+```powershell
+# 1) 安装本博客前端依赖（在博客根目录）
+pnpm install
+pnpm dev                # 博客：http://localhost:4321
+pnpm build              # 博客生产构建
+
+# 2) Strapi CMS（进入子目录）
 cd strapi
-npm install
-npm run build
-npm run develop    # 开发模式：可编辑内容类型，改代码自动重载
-npm run start      # 生产模式：仅管理内容，不能编辑内容类型
+npm install             # 仅安装/升级 CMS 依赖时使用
+npm run build           # 也可用 pnpm build
+npm run develop -- --no-open   # 也可用 pnpm develop；开发模式可编辑内容类型
+npm run start           # 生产模式：仅管理内容，不能编辑内容类型
+
+# 3) 从 Strapi 同步文章（根目录或 strapi 目录均可）
+cd ..
+pnpm sync:strapi        # 根目录命令；strapi 目录也提供同名便捷脚本
 ```
 
 - 后台地址：<http://127.0.0.1:1337/admin>

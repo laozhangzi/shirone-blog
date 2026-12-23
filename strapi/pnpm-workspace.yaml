@@ -1,0 +1,3 @@
+# Strapi 的依赖由 npm 安装（见 package-lock.json）。
+# 禁止 pnpm 在运行 build/develop 前自动触发安装检查，避免误用镜像解析依赖而报 ERR_PNPM_NO_MATCHING_VERSION。
+verifyDepsBeforeRun: false

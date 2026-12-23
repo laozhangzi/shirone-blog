@@ -2,12 +2,16 @@
 
 这是博客的 Strapi 内容管理后端（当前版本 **5.68.0**），部署与使用说明见上级目录的 [README](../README.md)。
 
-```bash
+```powershell
+# 依赖由 npm 管理；不要在此目录运行 pnpm install
 npm install
-npm run build
-npm run develop   # 开发模式，可编辑内容类型；后台 http://127.0.0.1:1337/admin
+npm run build     # 或 pnpm build
+npm run develop   # 或 pnpm develop；开发模式，可编辑内容类型；后台 http://127.0.0.1:1337/admin
 npm run start     # 生产模式，仅管理内容
+pnpm sync:strapi  # 等效于在博客根目录运行 pnpm sync:strapi
 ```
+
+`pnpm-workspace.yaml` 中设置了 `verifyDepsBeforeRun: false`，因此在此目录运行 `pnpm build`、`pnpm develop`、`pnpm sync:strapi` 不会触发 pnpm 自动重新安装依赖（避免 npmmirror 尚未同步 5.68.0 的 `@strapi/utils` 而报错）。依赖安装与升级仍请使用 `npm install`。
 
 - Article 内容模型：`src/api/article/`
 - 首条示例内容：`src/index.js` 的 bootstrap（空数据库首次启动时写入）

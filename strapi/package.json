@@ -11,6 +11,7 @@
     "develop": "node scripts/run-strapi.mjs develop",
     "start": "node scripts/run-strapi.mjs start",
     "strapi": "node scripts/run-strapi.mjs",
+    "sync:strapi": "node ../scripts/sync-strapi.mjs",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
