@@ -194,6 +194,9 @@ importers:
       astro:
         specifier: ^7.4.13
         version: 7.5.3(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1)
+      glassy-liquid:
+        specifier: 0.1.0
+        version: 0.1.0(svelte@5.63.0)
       sharp:
         specifier: ^0.35.5
         version: 0.35.6(@types/node@26.6.12)
@@ -3158,6 +3161,21 @@ packages:
 
   github-slugger@2.0.0:
     resolution: {integrity: sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw==}
+
+  glassy-liquid@0.1.0:
+    resolution: {integrity: sha512-kWhyBztp9cVcn/WtVBW/qVlazTXg3pLXD4Afyr/3nxvzLMCxTpw3QCL6gWe3cwSQoh3k4c8/7jRYszRs6vmdAQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      react: '>=18'
+      svelte: ^4.0.0 || ^5.0.0
+      vue: ^3.3.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
 
   glob@10.4.5:
     resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
@@ -8909,6 +8927,10 @@ snapshots:
       resolve-pkg-maps: 1.0.0
 
   github-slugger@2.0.0: {}
+
+  glassy-liquid@0.1.0(svelte@5.63.0):
+    optionalDependencies:
+      svelte: 5.63.0
 
   glob@10.4.5:
     dependencies:
