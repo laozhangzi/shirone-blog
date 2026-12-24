@@ -13,7 +13,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	site: "https://laozhangzi-blog.pages.dev/",
 	base: "/",
 	title: "老张子的博客",
-	subtitle: "记录学习、技术与生活",
+	subtitle: "do something fun",
 	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
 	topAppBar: {
 		contentAlign: "center",
@@ -72,7 +72,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 			enable: true,
 			title: "老张子的博客",
 			subtitle: [
-				"记录学习、技术与生活",
+				"koishi",
 				"保持好奇，持续创作",
 				"把走过的路，写成可以回看的文字",
 			],

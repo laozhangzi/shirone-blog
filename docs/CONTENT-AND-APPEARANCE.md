@@ -8,8 +8,8 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| `shirones/content/posts/` | 文章 `.md` 文件。文件名就是网址里的 slug |
-| `public/posts/<slug>/` | 这篇文章用到的本地图片等附件（可选） |
+| `shirones/content/posts/` | 文章 `.md` 文件，以及正文用相对路径引用的图片附件。文件名就是网址里的 slug |
+| `public/posts/<slug>/` | 可选：不经过 Markdown 正文、需要直接访问的静态附件 |
 
 ### 1. 最省事的写法：直接把文章目录作为 Obsidian 仓库
 
@@ -38,16 +38,17 @@ draft: false
 
 ### 2. 正文格式与图片
 
-普通 Markdown 的标题、列表、表格、引用、粗体、代码块都可以直接用。Obsidian 的 Wiki 链接和 Wiki 嵌入不会被网站识别，请改用标准 Markdown：
+普通 Markdown 的标题、列表、表格、引用、粗体、代码块都可以直接用。Obsidian 的 Wiki 链接和 Wiki 嵌入（`![[...]]`）不会被网站识别；请使用标准 Markdown 相对路径，把图片和笔记放在同一目录，这样 **Obsidian 预览与网站构建都能直接读取**：
 
 ```md
 内部链接：[另一篇文章](/posts/astro-shirone-strapi/)
 外部链接：[Astro 文档](https://docs.astro.build/)
 
-![图片说明](/posts/my-first-post/photo.webp)
+![图片说明](photo.webp)
+![带空格的截图](<屏幕截图 2026-12-24 101516.png>)
 ```
 
-把图片从 Obsidian 附件目录复制到 `public/posts/my-first-post/photo.webp`，正文写 `/posts/my-first-post/photo.webp`。路径以 `/` 开头、**不要写 `public`**；用英文文件名并尽量压缩成 WebP，远程图片也可以直接写 `https://...`。
+图片不必手动移到 `public`：网站构建时会自动优化这些相对路径图片并生成线上地址。文件名尽量用英文；含空格时用尖括号包住路径。远程图片仍可直接写 `https://...`。只有背景图、封面等不写在正文中的静态资源才需要放到 `public/...`，配置里以 `/` 开头引用。Obsidian 的 `%%注释%%` 也不会被网站识别，请改成 `<!-- 注释 -->`。
 
 ### 3. 本地预览与发布
 
@@ -96,14 +97,14 @@ banner: {
 
 ```ts
 export const profileConfig: ProfileConfig = withUserConfig("profile", {
-  avatar: "/images/avatar.webp", // 原为 assets/images/demo-avatar.webp（主题包默认头像）
+  avatar: "/images/avatar.jpg", // 原为 assets/images/demo-avatar.webp（主题包默认头像）
   name: "老张子",
-  bio: "记录学习、技术与生活。",
+  bio: "do some thing, and do it well",
   links: [ /* 保持原样 */ ],
 });
 ```
 
-把准备好的头像放到 `public/images/avatar.webp`（方形，建议至少 512×512），配置写 `/images/avatar.webp`。头像会用于侧栏资料卡、关于/页脚等引用它的地方。`name`、`bio` 也在同一文件改。
+把准备好的头像放到 `public/images/avatar.jpg`（当前为 640×640 的 JPG，方形建议至少 512×512；也可用 WebP/PNG 并同步改扩展名），配置写 `/images/avatar.jpg`。头像会用于侧栏资料卡、关于/页脚等引用它的地方。`name`、`bio` 也在同一文件改。
 
 浏览器标签页小图标是另一项：`shirones/config/siteConfig.ts` 的 `favicon: [{ src: "/logo/icon.webp" }]`，替换 `public/logo/icon.webp` 或在 `public/favicon/` 放新文件并更新该路径。
 

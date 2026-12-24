@@ -41,4 +41,3 @@ pnpm build
 pnpm sync:strapi
 ```
 
-接下来，就在这里慢慢积攒内容吧。
