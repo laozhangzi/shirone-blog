@@ -162,7 +162,7 @@ npx wrangler pages deploy dist --project-name laozhangzi-blog
 
 ## 界面与看板娘
 
-- **液态玻璃顶栏**：通过 [glassy-liquid](https://github.com/9und30/glassy-liquid)（MIT）在浏览器中为胶囊顶栏绘制实时折射、镜面高光与渐变边缘；桌面 Chromium 使用实时 DOM 折射，Safari / Firefox 自动降级为磨砂玻璃。顶部另有 6 层 `glass-progressive-blur` 渐变模糊带，向下逐渐变得清晰，形成 iOS 26 风格的滚动边缘效果。深浅色模式跟随站点 `html.dark` 自动切换。
+- **液态玻璃顶栏**：通过 [glassy-liquid](https://github.com/9und30/glassy-liquid)（MIT）在浏览器中为胶囊顶栏绘制实时折射、镜面高光与渐变边缘；桌面 Chromium 使用实时 DOM 折射，Safari / Firefox 自动降级为磨砂玻璃。顶部另有 8 层 `glass-progressive-blur` 渐变雾化带：最高模糊 96px，范围收在顶部 96px 的窄带内，在顶栏下缘附近平滑消失，不遮挡正文。雾化罩在浅色模式偏柔白、深色模式偏深色，跟随站点 `html.dark` 自动切换。
 - **Live2D 看板娘**：使用 [oh-my-live2d](https://github.com/oh-my-live2d/oh-my-live2d)（MIT）的官方独立浏览器版作为运行时，脚本自托管在 `public/live2d/vendor/`，不参与 Vite 打包；模型是自托管的 **Shizuku**（`public/live2d/shizuku/`），不依赖第三方模型 CDN。运行时在浏览器空闲时按需加载，不阻塞首屏；只拦截库内置的 unpkg 版本检查，因此页面加载后不会产生额外外部请求。
 - **交互**：点击模型会触发内置的触摸动作；桌面端把鼠标移到看板娘区域、移动端点一下模型，会出现「打个招呼」「休息一下」两个玻璃按钮。休息后原位置会留下一枚玻璃胶囊，点一下即可唤醒。开关状态保存在浏览器的 `localStorage`（`OML2D_STATUS`）；看板娘醒着时，右下角返回顶部按钮会向左让位。
 - **响应式与降级**：桌面端舞台约 320 × 400，移动端缩小到约 170 × 220；在 `prefers-reduced-motion: reduce` 下不自动加载，等用户第一次点击或按键后再加载。模型加载失败只记录警告，不影响导航、文章与搜索。
