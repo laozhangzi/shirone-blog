@@ -38,6 +38,10 @@ pnpm preview    # 预览 dist/
 
 博客是纯静态输出，`pnpm build` **不会**访问 Strapi；线上构建只依赖 Git 仓库里已经提交的 Markdown。这样可以避免 CMS 暂时离线导致部署失败。
 
+## 用 Obsidian 写作与更换外观
+
+可以直接用 Obsidian 编写 `shirones/content/posts/` 下的 Markdown，并推送触发部署；完整的 frontmatter 模板、图片规范、Obsidian 注意事项，以及首页背景图、博主头像的更换步骤见 [`docs/CONTENT-AND-APPEARANCE.md`](docs/CONTENT-AND-APPEARANCE.md)。
+
 ## Strapi：本地启动
 
 `strapi/` 的依赖由 **npm** 管理（`strapi/package-lock.json`）；**不要**在 `strapi/` 里执行 `pnpm install`。安装依赖后，常见脚本在 `strapi/` 目录运行（`npm run …` 与 `pnpm …` 都可用）：
