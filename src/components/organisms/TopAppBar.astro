@@ -37,11 +37,11 @@ function isActive(link: (typeof links)[number]): boolean {
 <div
 	id="navbar"
 	class:list={[
-		"top-app-bar fixed top-0 left-0 right-0 z-50 onload-animation transition",
+		"top-app-bar fixed top-0 left-0 right-0 z-50",
 		className,
 	]}
 >
-	<glass-progressive-blur class="top-app-bar__edge-blur" edge="top" size="160" blur="24" layers="6" tint="rgba(255, 255, 255, 0.12)"></glass-progressive-blur>
+	<glass-progressive-blur class="top-app-bar__edge-blur" edge="top" size="176" blur="32" layers="6" tint="rgba(255, 255, 255, 0.12)"></glass-progressive-blur>
 	<div class="top-app-bar__frame">
 		<div id="top-app-bar-surface" class="top-app-bar__surface">
 			<div class="top-app-bar__inner relative h-[3.625rem] px-2 md:px-4 flex items-center gap-1">
@@ -282,6 +282,8 @@ document.addEventListener('swup:content:replace', bindSearchTriggers);
 		--glass-appearance: dark;
 	}
 
+	/* 顶栏不使用 onload-animation / transition：带 forwards 填充的 transform 动画会让 Chromium
+	   把 #navbar 当作 backdrop root，玻璃和顶部渐进模糊只能采到空背景，退化成透明遮罩。 */
 	.top-app-bar {
 		--top-app-bar-gutter: clamp(0.5rem, 1.3vw, 0.875rem);
 		background: transparent;
@@ -305,7 +307,6 @@ document.addEventListener('swup:content:replace', bindSearchTriggers);
 		border-radius: 9999px;
 		color: var(--on-surface);
 		pointer-events: auto;
-		isolation: isolate;
 	}
 
 	/* 脚本接管前提供接近最终效果的毛玻璃骨架，避免顶栏闪烁或文字失去衬底。 */
