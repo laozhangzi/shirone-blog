@@ -41,7 +41,7 @@ function isActive(link: (typeof links)[number]): boolean {
 		className,
 	]}
 >
-	<glass-progressive-blur class="top-app-bar__edge-blur" edge="top" size="176" blur="32" layers="6" tint="rgba(255, 255, 255, 0.12)"></glass-progressive-blur>
+	<glass-progressive-blur class="top-app-bar__edge-blur" edge="top" size="300" blur="96" layers="8" tint="var(--top-edge-tint)"></glass-progressive-blur>
 	<div class="top-app-bar__frame">
 		<div id="top-app-bar-surface" class="top-app-bar__surface">
 			<div class="top-app-bar__inner relative h-[3.625rem] px-2 md:px-4 flex items-center gap-1">
@@ -208,17 +208,19 @@ function isActive(link: (typeof links)[number]): boolean {
 			material: "regular",
 			appearance: "auto",
 			radius: "capsule",
-			refraction: 26,
-			bezel: 20,
-			blur: 14,
-			dispersion: 0.24,
-			specular: 1.35,
+			refraction: 60,
+			bezel: 34,
+			blur: 18,
+			dispersion: 0.28,
+			specular: 1.75,
 			lightAngle: -135,
 			shadow: true,
 			profile: "lip",
-			zoom: 1,
+			zoom: 1.06,
 			backdrop: true,
 			engine: "auto",
+			// 主题变量让浅色玻璃更清透、深色玻璃保持较深基色，同时都能透出背景。
+			fill: "var(--top-bar-fill)",
 		});
 	}
 
@@ -276,10 +278,14 @@ document.addEventListener('swup:content:replace', bindSearchTriggers);
 	/* Liquid Glass 的存在感来自透射与高光，文字仍沿用站点语义色。 */
 	:global(:root) {
 		--glass-appearance: light;
+		--top-bar-fill: rgba(255, 255, 255, 0.12);
+		--top-edge-tint: rgba(255, 255, 255, 0.34);
 	}
 
 	:global(:root.dark) {
 		--glass-appearance: dark;
+		--top-bar-fill: rgba(20, 17, 28, 0.24);
+		--top-edge-tint: rgba(18, 15, 26, 0.46);
 	}
 
 	/* 顶栏不使用 onload-animation / transition：带 forwards 填充的 transform 动画会让 Chromium
@@ -322,7 +328,9 @@ document.addEventListener('swup:content:replace', bindSearchTriggers);
 
 	.top-app-bar__edge-blur {
 		z-index: 0;
-		opacity: 0.96;
+		/* 顶部是浓雾般的重模糊，向下渐隐；小屏缩短作用深度，避免遮住首页主标题。 */
+		height: clamp(220px, 21vw, 300px);
+		opacity: 1;
 		transition: opacity var(--m3e-duration-medium) var(--m3e-easing-standard);
 	}
 
