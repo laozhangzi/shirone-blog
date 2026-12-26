@@ -219,6 +219,8 @@ function isActive(link: (typeof links)[number]): boolean {
 			zoom: 1,
 			backdrop: true,
 			engine: "auto",
+			// 只覆盖底色填充，保留稳定光学内核；深色/浅色各自使用半透明主题底色。
+			fill: "var(--top-bar-fill)",
 		});
 	}
 
@@ -277,11 +279,13 @@ document.addEventListener('swup:content:replace', bindSearchTriggers);
 	:global(:root) {
 		--glass-appearance: light;
 		--top-edge-tint: rgba(255, 255, 255, 0.34);
+		--top-bar-fill: rgba(255, 255, 255, 0.16);
 	}
 
 	:global(:root.dark) {
 		--glass-appearance: dark;
 		--top-edge-tint: rgba(18, 15, 26, 0.46);
+		--top-bar-fill: rgba(20, 17, 28, 0.28);
 	}
 
 	/* 顶栏不使用 onload-animation / transition：带 forwards 填充的 transform 动画会让 Chromium
