@@ -147,10 +147,11 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 - `subsetting.enable: true` 会在每次构建扫描文章、配置和本地歌单文字，只打包用到的字形：当前 Yozai 从约 14.52 MB 裁到约 391 KB，全套 6 个文件约 486 KB。新文章出现新汉字会在下次构建自动纳入子集，无需手工维护字表。
 - 修改后运行 `pnpm build`，日志会列出每个字体的裁剪结果；若超出预算或字体名/文件路径无效会构建失败。
 
-## 六、顶栏 Material 3 导航加载条
+## 六、屏幕顶部 Material 3 导航加载条
 
 - 组件：`src/components/organisms/RouteProgress.svelte`，使用主题的 `ProgressIndicator` 双线原子，颜色跟随站点 `--primary`。
-- 行为：首次打开以及 Swup 客户端切页时显示，贴在玻璃胶囊底边内侧；即使页面已预取、切换瞬间完成，也会至少显示约 650ms 再淡出，不阻挡点击、不延迟路由。
+- 位置：通栏固定在视口最顶部（`top: 0`、左右贴边、高 4px），与玻璃顶栏的高度、圆角和滚动状态无关；节点挂在 `body`，层级在顶栏之上，不会被胶囊边界裁切。
+- 行为：只跟随 Swup 的真实导航生命周期。收到 `swup:visit:start` 时显示，收到页面就绪、导航结束/中止/失败或请求错误/超时时隐藏。没有最短展示时间、补丁计时器或人为延时；导航本身极快时指示也很短，慢网时则持续显示到导航结束，不阻挡点击、不延迟路由。
 - 样式：`shirones/config/siteConfig.ts` 的 `progressIndicator.style` 可选 `"dual"`（默认双线）或 `"single"`（单线）。
 - 无障碍：装饰条 `aria-hidden`；系统开启“减少动态效果”时改为静态主题色细线，不再播放扫描动画。
-- 修改顶栏高度或圆角时，请同步检查 `RouteProgress.svelte` 里的 `top`、宽度和左右圆角留白，确保进度条仍位于玻璃胶囊内部。
+- 调整进度条样式时只需修改 `RouteProgress.svelte` 自身的 CSS，不需要再跟随顶栏的布局或尺寸。

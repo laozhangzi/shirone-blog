@@ -15,7 +15,7 @@
 | `shirones/config/` | 博客站点、个人资料、导航、字体等配置 |
 | `shirones/content/posts/` | 文章 Markdown（包含 Strapi 同步生成的快照） |
 | `src/components/organisms/TopAppBar.astro` | 覆盖主题顶栏：`glassy-liquid` 液态玻璃与顶部渐进模糊 |
-| `src/components/organisms/RouteProgress.svelte` | 覆盖主题导航进度条：贴着玻璃顶栏底部的 Material 3 双线加载指示 |
+| `src/components/organisms/RouteProgress.svelte` | 覆盖主题导航进度条：贴在屏幕顶部的通栏 Material 3 双线加载指示 |
 | `src/assets/fonts/` | 自托管字体：Yozai Medium、Outfit 与 JetBrains Mono |
 | `public/assets/music/` | 自托管侧栏音乐播放器的 MP3 与封面 |
 | `src/components/Live2dCompanion.astro` | 看板娘封装：延迟加载、提示气泡、玻璃控制按钮与休息/唤醒 |
@@ -47,7 +47,7 @@ pnpm preview    # 预览 dist/
 
 ## 导航加载条、音乐播放器与字体
 
-- **导航加载条**：`src/components/organisms/RouteProgress.svelte` 复用主题的 Material 3 `ProgressIndicator`，首次打开和 Swup 页面切换时在玻璃胶囊底边内侧显示主题色双线扫描，至少可见约 650ms 再淡出，不阻断导航；`prefers-reduced-motion` 下改为静态细线。
+- **导航加载条**：`src/components/organisms/RouteProgress.svelte` 复用主题的 Material 3 `ProgressIndicator`，只跟随 Swup 的真实导航事件显示与隐藏；主题色双线扫描固定在屏幕最顶部并横跨全宽，不随玻璃顶栏的高度、圆角或滚动状态裁切。没有最短展示时间或人为延时，不阻断导航；`prefers-reduced-motion` 下改为静态细线。
 - **音乐播放器**：`shirones/config/sidebarConfig.ts` 的 `music` 挂件和 `shirones/config/musicConfig.ts` 的 `enable: true`、`provider: "local"` 已开启。四首默认曲目与封面位于 `public/assets/music/`，歌单在 `shirones/config/data/music.ts`，全部从本站加载；播放状态跨页面保持，未播放前不会下载音频流。
 - **全局字体**：`shirones/config/fontConfig.ts` 使用 `mode: "custom"`，全部为 `source: "local"`：Outfit 负责西文界面与数字，Yozai Medium 负责中文，JetBrains Mono 负责代码。字体源文件位于 `src/assets/fonts/`，构建时自动子集化，不访问 Google Fonts、jsDelivr 等字体 CDN。
 

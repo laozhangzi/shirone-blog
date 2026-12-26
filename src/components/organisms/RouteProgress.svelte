@@ -1,38 +1,22 @@
 <script lang="ts">
 /**
- * 顶栏导航进度指示：复用主题的 Material 3 双线原子，只在真实导航期间显示。
- * 默认 Swup 切页很快，这里保证至少可见一小段时间，避免效果一闪而过；
- * 指示条不拦截点击，也不延迟实际路由切换。
+ * 屏幕顶部导航进度指示：复用主题的 Material 3 双线原子。
+ * 只跟随 Swup 的真实导航生命周期显隐，不设置最短展示延时，也不干预路由。
  */
 import ProgressIndicator from "@components/atoms/feedback/ProgressIndicator.svelte";
 import { onMount } from "svelte";
 import { siteConfig } from "@/config";
 
 const style = siteConfig.progressIndicator.style;
-/** 足够看清一次双线扫描，但不拖慢用户继续操作。 */
-const MIN_VISIBLE_MS = 650;
-
 let visible = $state(false);
 let progressEl: HTMLDivElement;
-let shownAt = 0;
-let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
 function show() {
-	if (hideTimer !== undefined) {
-		clearTimeout(hideTimer);
-		hideTimer = undefined;
-	}
-	shownAt = performance.now();
 	visible = true;
 }
 
-function scheduleHide() {
-	if (!visible || hideTimer !== undefined) return;
-	const elapsed = Math.max(0, performance.now() - shownAt);
-	hideTimer = setTimeout(() => {
-		visible = false;
-		hideTimer = undefined;
-	}, Math.max(0, MIN_VISIBLE_MS - elapsed));
+function hide() {
+	visible = false;
 }
 
 onMount(() => {
@@ -50,18 +34,13 @@ onMount(() => {
 		"swup:fetch:timeout",
 	];
 
-	// 初次打开也显示一次启动扫描；客户端的真实加载仍按浏览器正常流程进行。
-	show();
-	scheduleHide();
-
 	for (const event of startEvents) document.addEventListener(event, show);
-	for (const event of endEvents) document.addEventListener(event, scheduleHide);
+	for (const event of endEvents) document.addEventListener(event, hide);
 
 	return () => {
-		if (hideTimer !== undefined) clearTimeout(hideTimer);
 		progressEl?.remove();
 		for (const event of startEvents) document.removeEventListener(event, show);
-		for (const event of endEvents) document.removeEventListener(event, scheduleHide);
+		for (const event of endEvents) document.removeEventListener(event, hide);
 	};
 });
 </script>
@@ -72,24 +51,19 @@ onMount(() => {
 	class:route-progress--visible={visible}
 	aria-hidden="true"
 	data-route-progress
-	data-min-visible-ms={MIN_VISIBLE_MS}
 	data-route-state={visible ? "loading" : "idle"}
-	style={`--route-visible-ms: ${MIN_VISIBLE_MS}ms`}
 >
 	<ProgressIndicator indeterminate={style} trackColor="transparent" ariaHidden={true} />
 </div>
 
 <style lang="stylus">
-// 贴在玻璃胶囊底边内侧；左右留出圆角弦长与视口 gutter，窄屏也不溢出。
+// 固定在视口最顶部并横跨整个屏幕，与顶栏高度、圆角和滚动状态无关。
 .route-progress
-	--route-progress-gutter: clamp(0.5rem, 1.3vw, 0.875rem)
 	position: fixed
-	top: calc(0.75rem + 3.625rem - 0.25rem)
-	left: 50%
-	width: min(calc(100% - 2 * var(--route-progress-gutter) - 2.25rem), calc(var(--page-width) - 2.25rem))
+	top: 0
+	left: 0
+	right: 0
 	height: 4px
-	border-radius: var(--shape-corner-full)
-	transform: translateX(-50%)
 	z-index: 65
 	overflow: hidden
 	opacity: 0
@@ -109,6 +83,5 @@ onMount(() => {
 			content: ""
 			position: absolute
 			inset: 0
-			border-radius: inherit
 			background: var(--primary)
 </style>
