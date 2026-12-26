@@ -43,15 +43,12 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 	 * - `"custom"`: 启用自定义字体（加载下方 fontFamilies 中配置的字体）
 	 * - `"system"`: 纯系统字体模式（不打包任何自定义字体文件，完全依赖访客设备）
 	 */
-	// Cloudflare Pages builds must not depend on third-party font CDNs; use system fonts.
-	mode: "system",
+	mode: "custom",
 
 	/**
 	 * 字体清单列表（按需配置 body、cjk、mono、mono-cjk 角色）
 	 */
-	fontFamilies: [] as FontConfig["fontFamilies"],
-	/* Original font families kept here for easy opt-in once self-hosted:
-	[
+	fontFamilies: [
 		// ---------------------------------------------------------------------
 		// 1. 正文字体（现代几何圆润西文字体 Outfit，与 M3E 大圆角及悠哉圆体绝配）
 		// ---------------------------------------------------------------------
@@ -59,20 +56,21 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			id: "outfit-body",
 			family: "Outfit",
 			role: "body",
-			source: "fontsource",
+			// 使用随仓库自托管的 Fontsource 二进制文件，不访问字体 CDN。
+			source: "local",
 			variants: [
 				{
-					file: "@fontsource/outfit/400.css",
+					file: "src/assets/fonts/Outfit-400.woff2",
 					weight: 400,
 					style: "normal",
 				},
 				{
-					file: "@fontsource/outfit/500.css",
+					file: "src/assets/fonts/Outfit-500.woff2",
 					weight: 500,
 					style: "normal",
 				},
 				{
-					file: "@fontsource/outfit/700.css",
+					file: "src/assets/fonts/Outfit-700.woff2",
 					weight: 700,
 					style: "normal",
 				},
@@ -109,15 +107,15 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			id: "jetbrains-mono",
 			family: "JetBrains Mono",
 			role: "mono",
-			source: "fontsource",
+			source: "local",
 			variants: [
 				{
-					file: "@fontsource-variable/jetbrains-mono/index.css",
+					file: "src/assets/fonts/JetBrainsMono-Variable.woff2",
 					weight: "100 800",
 					style: "normal",
 				},
 				{
-					file: "@fontsource-variable/jetbrains-mono/wght-italic.css",
+					file: "src/assets/fonts/JetBrainsMono-Variable-Italic.woff2",
 					weight: "100 800",
 					style: "italic",
 				},
@@ -134,7 +132,6 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			preload: false,
 		},
 	],
-	*/
 
 	/**
 	 * 字体子集化配置（生产构建时自动从文章、i18n、配置及 Meting 歌曲中提取字符，生成极速精简版 .woff2）
@@ -142,12 +139,12 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 	 * - Build 生产构建：自动执行子集裁剪，将几十兆大字体压缩为几百 KB 的专属子集，秒开加载。
 	 */
 	subsetting: {
-		enable: false, // 使用系统字体，无需子集裁剪
+		enable: true, // 启用自动化子集裁剪
 		includeContent: true, // 扫描 src/content/ 下所有文章
 		includeI18n: true, // 扫描全部 10 种语言词典
 		includeConfig: true, // 扫描站点配置与导航
 		includeCommon: true, // 包含常用标点与基础字符
-		allowRemoteText: false, // 不在构建期间抓取第三方歌单
+		allowRemoteText: false, // 本地自托管曲库，不在构建期抓取第三方歌单
 	},
 
 	/**

@@ -49,8 +49,9 @@ import { withUserConfig } from "@/utils/config-overlay.ts";
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const musicConfig: MusicConfig = withUserConfig("music", {
-	enable: false,
-	provider: "mixed",
+	enable: true,
+	// 全部使用仓库内自托管的音频与封面，不请求第三方歌单 API。
+	provider: "local",
 	// tracks: [
 	// 	{
 	// 		id: "custom-1",
@@ -61,14 +62,8 @@ export const musicConfig: MusicConfig = withUserConfig("music", {
 	// 		duration: 240,
 	// 	},
 	// ],
-	meting: {
-		server: "netease",
-		type: "playlist",
-		id: "14164869977",
-		// 进入视口时预取歌单元数据（仅元信息，不预取音频流）：
-		// "metadata"（取）| "none"（默认，不取；交互后才请求，卡片显示「尚未请求」占位）
-		preload: "none",
-	},
+	// 本地模式不读取 meting；以后若切换 provider，可再填写自己的公开歌单。
+	// meting: { server: "netease", type: "playlist", id: "…", preload: "none" },
 	defaultVolume: 0.7,
 	defaultMode: "sequence",
 });

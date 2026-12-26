@@ -109,3 +109,48 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 浏览器标签页小图标是另一项：`shirones/config/siteConfig.ts` 的 `favicon: [{ src: "/logo/icon.webp" }]`，替换 `public/logo/icon.webp` 或在 `public/favicon/` 放新文件并更新该路径。
 
 改完配置、图片后运行 `pnpm dev` 检查，再执行 `git add` / `git commit` / `git push origin main` 即可上线。
+
+## 四、更换侧栏音乐播放器歌单
+
+播放器已经启用为**本地模式**：不调用第三方歌单 API，未点击播放时也不会下载 MP3。
+
+- 开关：`shirones/config/musicConfig.ts` 中 `enable: true`、`provider: "local"`；侧栏位置由 `shirones/config/sidebarConfig.ts` 的 `{ type: "music", enable: true, slot: "top" }` 控制。
+- 歌单：编辑 `shirones/config/data/music.ts`，每首歌一条：
+
+```ts
+{
+  id: "my-song",                 // 唯一英文 ID
+  title: "歌曲名",
+  artist: "歌手",
+  cover: "/assets/music/cover/my-song.webp",
+  source: "/assets/music/url/my-song.mp3",
+  duration: 240,                  // 秒，可省略
+},
+```
+
+- 文件：封面放 `public/assets/music/cover/`，音频放 `public/assets/music/url/`；上面的 `/assets/...` 就是对应 public 下的路径。支持浏览器可播放的 MP3 等格式，建议封面压成 240×240 左右的 WebP，音频不要过大。
+- 当前附带的是 `shirones` 模板自带的 4 首演示曲；它们只适合个人非商业演示，替换成自己的或已获授权的音频后再公开传播或商用。
+- `defaultVolume` 为初始音量 0–1；`defaultMode` 可填 `sequence`（顺序）、`repeat-one`（单曲循环）或 `shuffle`（随机），用户播放中切页不会重载或中断。
+
+## 五、全局自定义字体（自托管）
+
+`shirones/config/fontConfig.ts` 当前为 `mode: "custom"`，字体全部从仓库加载，不访问字体 CDN：
+
+| 角色 | 字体 | 用途 |
+| --- | --- | --- |
+| `body` | Outfit 400 / 500 / 700 | 西文、数字和界面拉丁字符 |
+| `cjk` | Yozai Medium（悠哉字体） | 中文、日文和其余 CJK 字符 |
+| `mono` | JetBrains Mono 可变正体 / 斜体 | 代码块、行内代码和命令 |
+
+- 实际字体文件在 `src/assets/fonts/`；不要改 `node_modules`。换字体时把 `.woff2`（或作为 CJK 源文件的 `.ttf`）放进这个目录，再到 `fontConfig.fontFamilies` 更新 `family`、`source: "local"` 与每个 `variants[].file`、`weight`、`style`。
+- 保持 `source: "local"`。不要改回 `fontsource` 源或外部 CSS 链接，否则开发/构建可能访问 jsDelivr。
+- `subsetting.enable: true` 会在每次构建扫描文章、配置和本地歌单文字，只打包用到的字形：当前 Yozai 从约 14.52 MB 裁到约 391 KB，全套 6 个文件约 486 KB。新文章出现新汉字会在下次构建自动纳入子集，无需手工维护字表。
+- 修改后运行 `pnpm build`，日志会列出每个字体的裁剪结果；若超出预算或字体名/文件路径无效会构建失败。
+
+## 六、顶栏 Material 3 导航加载条
+
+- 组件：`src/components/organisms/RouteProgress.svelte`，使用主题的 `ProgressIndicator` 双线原子，颜色跟随站点 `--primary`。
+- 行为：首次打开以及 Swup 客户端切页时显示，贴在玻璃胶囊底边内侧；即使页面已预取、切换瞬间完成，也会至少显示约 650ms 再淡出，不阻挡点击、不延迟路由。
+- 样式：`shirones/config/siteConfig.ts` 的 `progressIndicator.style` 可选 `"dual"`（默认双线）或 `"single"`（单线）。
+- 无障碍：装饰条 `aria-hidden`；系统开启“减少动态效果”时改为静态主题色细线，不再播放扫描动画。
+- 修改顶栏高度或圆角时，请同步检查 `RouteProgress.svelte` 里的 `top`、宽度和左右圆角留白，确保进度条仍位于玻璃胶囊内部。

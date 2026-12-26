@@ -15,6 +15,9 @@
 | `shirones/config/` | 博客站点、个人资料、导航、字体等配置 |
 | `shirones/content/posts/` | 文章 Markdown（包含 Strapi 同步生成的快照） |
 | `src/components/organisms/TopAppBar.astro` | 覆盖主题顶栏：`glassy-liquid` 液态玻璃与顶部渐进模糊 |
+| `src/components/organisms/RouteProgress.svelte` | 覆盖主题导航进度条：贴着玻璃顶栏底部的 Material 3 双线加载指示 |
+| `src/assets/fonts/` | 自托管字体：Yozai Medium、Outfit 与 JetBrains Mono |
+| `public/assets/music/` | 自托管侧栏音乐播放器的 MP3 与封面 |
 | `src/components/Live2dCompanion.astro` | 看板娘封装：延迟加载、提示气泡、玻璃控制按钮与休息/唤醒 |
 | `public/live2d/shizuku/` | 自托管的 Shizuku Live2D 模型与动作、语音资源 |
 | `public/live2d/vendor/` | 自托管的 oh-my-live2d 0.19.3 独立浏览器版与许可证 |
@@ -41,6 +44,14 @@ pnpm preview    # 预览 dist/
 ## 用 Obsidian 写作与更换外观
 
 可以直接用 Obsidian 编写 `shirones/content/posts/` 下的 Markdown，并推送触发部署；完整的 frontmatter 模板、图片规范、Obsidian 注意事项，以及首页背景图、博主头像的更换步骤见 [`docs/CONTENT-AND-APPEARANCE.md`](docs/CONTENT-AND-APPEARANCE.md)。
+
+## 导航加载条、音乐播放器与字体
+
+- **导航加载条**：`src/components/organisms/RouteProgress.svelte` 复用主题的 Material 3 `ProgressIndicator`，首次打开和 Swup 页面切换时在玻璃胶囊底边内侧显示主题色双线扫描，至少可见约 650ms 再淡出，不阻断导航；`prefers-reduced-motion` 下改为静态细线。
+- **音乐播放器**：`shirones/config/sidebarConfig.ts` 的 `music` 挂件和 `shirones/config/musicConfig.ts` 的 `enable: true`、`provider: "local"` 已开启。四首默认曲目与封面位于 `public/assets/music/`，歌单在 `shirones/config/data/music.ts`，全部从本站加载；播放状态跨页面保持，未播放前不会下载音频流。
+- **全局字体**：`shirones/config/fontConfig.ts` 使用 `mode: "custom"`，全部为 `source: "local"`：Outfit 负责西文界面与数字，Yozai Medium 负责中文，JetBrains Mono 负责代码。字体源文件位于 `src/assets/fonts/`，构建时自动子集化，不访问 Google Fonts、jsDelivr 等字体 CDN。
+
+替换歌单、字体或调整指示条的方法见 [`docs/CONTENT-AND-APPEARANCE.md`](docs/CONTENT-AND-APPEARANCE.md)。
 
 ## Strapi：本地启动
 
