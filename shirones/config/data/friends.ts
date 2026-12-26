@@ -40,6 +40,22 @@ export const friendsData: FriendItem[] = [
 		siteurl: "https://m3.material.io",
 		tags: ["Design"],
 	},
+	{
+		id: 4,
+		title: "Hyperbola",
+		imgurl: "https://blog.hyperbola.cc/favicon.ico",
+		desc: "A personal blog about technology and life",
+		siteurl: "https://blog.hyperbola.cc/",
+		tags: ["Blog"],
+	},
+	{
+		id: 5,
+		title: "Kronecker",
+		imgurl: "https://blog.kronecker.cc/favicon.ico",
+		desc: "A personal blog about technology and life",
+		siteurl: "https://blog.kronecker.cc/",
+		tags: ["Blog"],
+	},
 ];
 
 // 获取所有友情链接数据（稳定顺序，测试可复现）

@@ -9,7 +9,7 @@ export const announcementConfig: AnnouncementConfig = withUserConfig(
 	"announcement",
 	{
 		title: "", // 公告标题，填空使用 i18n 字符串 Key.announcement
-		content: "欢迎来到我的个人博客。这里记录学习、技术实践与生活随想。", // 公告内容
+		content: "to be continued...", // 公告内容
 		closable: true, // 允许用户关闭公告
 		link: {
 			enable: true, // 启用链接

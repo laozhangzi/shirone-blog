@@ -7,7 +7,7 @@ import { withUserConfig } from "@/utils/config-overlay.ts";
  */
 export const profileConfig: ProfileConfig = withUserConfig("profile", {
 	avatar: "/images/avatar.jpg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "老张子",
+	name: "laozhangzi",
 	bio: "do some thing, and do it well",
 	links: [
 		{
